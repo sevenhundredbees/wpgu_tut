@@ -93,14 +93,24 @@ impl State {
         })
     }
 
-    pub fn resize(&mut self, _width: u32, _heigh: u32) {
-    //
+    pub fn resize(&mut self, width: u32, height: u32) {
+        if width > 0 && height > 0 {
+            let max = 2048;
+            self.config.width = width.min(max);
+            self.config.height = height.min(max);
+            // The above it required for WebGL
+            // self.config.width = width;
+            // self.config.height = height;
+            self.surface.configure(&self.device, &self.config);
+            self.is_surface_configured = true;
+        }
     }
 
     pub fn render(&mut self) {
         self.window.request_redraw();
     }
 }
+
 
 pub struct App {
     #[cfg(target_arch = "wasm32")]
